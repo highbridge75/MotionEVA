@@ -14,12 +14,12 @@ This repository is the official implementation of **MotionEVA**, containing the 
 
 ## TODO List
 
-- [x] Release the inference code
-- [x] Release the pretrained models
-- [x] Release the interactive demo
-- [ ] Release the data preprocessing code
-- [ ] Release the training code
-- [ ] Release the evaluation code
+- [x] Release the inference code.
+- [x] Release the pretrained models.
+- [x] Release the interactive demo.
+- [ ] Release the data preprocessing code.
+- [ ] Release the training code.
+- [ ] Release the evaluation code.
 
 ## Setup
 
