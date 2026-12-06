@@ -32,9 +32,9 @@ conda activate motioneva
 
 The environment uses Python 3.10 and PyTorch 2.5 (CUDA 12.1).
 
-### Pretrained Weights
+### Pretrained Models
 
-The pretrained weights are available on [Hugging Face](https://huggingface.co/highbridge75/MotionEVA):
+The pretrained models are available on [Hugging Face](https://huggingface.co/highbridge75/MotionEVA):
 
 ```bash
 hf download highbridge75/MotionEVA --local-dir checkpoints --exclude ".gitattributes"
