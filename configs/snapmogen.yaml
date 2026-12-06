@@ -1,0 +1,28 @@
+dataset: snapmogen
+
+model:
+  nfeats: 296
+  latent_dim: 64
+  hidden_dim: 512
+  ff_size: 1024
+  num_layers: 13
+  num_heads: 8
+  dropout: 0.1
+  word_dim: 768
+  time_ds: 4  # temporal compression ratio r
+  time_stride: 2
+  rope_theta: 10000.0
+
+generation:
+  fps: 30
+  target_guidance_scale: 8.0
+  ramp_latents: 55
+  attn_window: 162
+  kv_cache: true
+  temperature: 1.0
+
+paths:
+  checkpoint: checkpoints/motioneva_snapmogen.pt
+  text_encoder: deps/distilbert-base-uncased
+  mean: checkpoints/snapmogen_mean.npy
+  std: checkpoints/snapmogen_std.npy

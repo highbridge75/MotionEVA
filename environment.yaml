@@ -1,0 +1,26 @@
+name: motioneva
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      - numpy==1.23.1
+      - scipy==1.11.2
+      - transformers==4.38.0
+      - tokenizers==0.15.2
+      - sentencepiece==0.2.2
+      - protobuf==4.23.4
+      - huggingface_hub==0.36.2
+      - safetensors==0.8.0
+      - pyyaml==6.0.3
+      - viser==1.1.1
+      - trimesh==5.2.0
+      - matplotlib==3.10.9
+      - imageio-ffmpeg==0.8.2
+      - human_body_prior @ git+https://github.com/nghorbani/human_body_prior@9b814e38a1b984397dfb3009b10dd1632891db0c
+      - spacy==3.7.5
+      - click==8.1.8
+      - en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl

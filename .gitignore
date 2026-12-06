@@ -1,0 +1,6 @@
+checkpoints/
+deps/
+configs/local_paths.yaml
+__pycache__/
+*.pyc
+demo_vis/
