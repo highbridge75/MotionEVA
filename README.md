@@ -12,7 +12,7 @@
 
 This repository is the official implementation of **MotionEVA**, containing the pretrained models for the BABEL and SnapMoGen datasets and an interactive demo.
 
-## TODO
+## TODO List
 
 - [x] Release the inference code
 - [x] Release the pretrained models
