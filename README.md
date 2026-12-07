@@ -91,9 +91,9 @@ licenses and terms.
 
 ```bibtex
 @article{takahashi2026motioneva,
-  title   = {{MotionEVA}: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders},
-  author  = {Takahashi, Riku and Morita, Ryugo and Frolov, Stanislav and Moser, Brian Bernhard and Watanabe, Ko and Dengel, Andreas and Zhou, Jinjia and Shiohara, Kaede},
-  journal = {arXiv preprint arXiv:2612.07664},
-  year    = {2026}
+  title={{MotionEVA}: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders},
+  author={Riku Takahashi and Ryugo Morita and Stanislav Frolov and Brian Bernhard Moser and Ko Watanabe and Andreas Dengel and Jinjia Zhou and Kaede Shiohara},
+  journal={arXiv:2612.07664},
+  year={2026}
 }
 ```
