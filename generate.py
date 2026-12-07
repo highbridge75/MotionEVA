@@ -13,7 +13,7 @@ from utils.download import DISTILBERT, DISTILBERT_FILES, hf_model, released
 
 
 def prompt_latents(args, fps: int, time_ds: int) -> list:
-    n = len(args.prompt)
+    n = len(args.prompts)
     values = args.frames if args.frames is not None else args.seconds
     if len(values) == 1:
         values = values * n
@@ -56,10 +56,10 @@ def save_motion(out: str, feats: torch.Tensor, prompts: list, lats: list, seed: 
 
 
 def main() -> None:
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument('--config', required=True, help='configs/babel.yaml or configs/snapmogen.yaml')
     p.add_argument('--ckpt', default=None, help='release checkpoint (default: paths.checkpoint)')
-    p.add_argument('--prompt', action='append', required=True, help='one prompt per segment, in order (repeat)')
+    p.add_argument('--prompts', nargs='+', required=True, help='prompts in order, one per segment')
     d = p.add_mutually_exclusive_group(required=True)
     d.add_argument('--seconds', type=float, nargs='+', help='seconds per prompt (one value: all prompts)')
     d.add_argument('--frames', type=int, nargs='+', help='frames per prompt (one value: all prompts)')
@@ -91,10 +91,10 @@ def main() -> None:
     std = np.load(resolve_path(cfg['paths']['std']))
 
     lats = prompt_latents(a, int(gen['fps']), model.time_ds)
-    feats = generate(model, text, a.prompt, lats, a.seed, gen, device)
-    ends = save_motion(a.out, feats, a.prompt, lats, a.seed, model.time_ds, int(gen['fps']), mean, std, cfg['dataset'])
+    feats = generate(model, text, a.prompts, lats, a.seed, gen, device)
+    ends = save_motion(a.out, feats, a.prompts, lats, a.seed, model.time_ds, int(gen['fps']), mean, std, cfg['dataset'])
     T = int(ends[-1])
-    print(f'{a.out}: {T} frames ({T / gen["fps"]:.2f} s), {len(a.prompt)} prompts, segment ends {ends.tolist()}')
+    print(f'{a.out}: {T} frames ({T / gen["fps"]:.2f} s), {len(a.prompts)} prompts, segment ends {ends.tolist()}')
 
 
 if __name__ == '__main__':
