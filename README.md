@@ -1,7 +1,7 @@
 # MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders
 
 <p align="center">
-  <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-555555?logo=arxiv&logoColor=B31B1B" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.07664"><img src="https://img.shields.io/badge/arXiv-2612.07664-555555?logo=arxiv&logoColor=B31B1B" alt="arXiv"></a>
   <a href="https://highbridge75.github.io/MotionEVAPage/"><img src="https://img.shields.io/badge/Project%20Page-MotionEVA-555555?logo=googlechrome&logoColor=4285F4" alt="Project Page"></a>
   <a href="https://huggingface.co/highbridge75/MotionEVA"><img src="https://img.shields.io/badge/Hugging%20Face-Models-555555?logo=huggingface&logoColor=FFD21E" alt="Hugging Face"></a>
 </p>
@@ -93,7 +93,7 @@ licenses and terms.
 @article{takahashi2026motioneva,
   title   = {{MotionEVA}: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders},
   author  = {Takahashi, Riku and Morita, Ryugo and Frolov, Stanislav and Moser, Brian Bernhard and Watanabe, Ko and Dengel, Andreas and Zhou, Jinjia and Shiohara, Kaede},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.07664},
   year    = {2026}
 }
 ```
