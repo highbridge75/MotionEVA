@@ -80,7 +80,9 @@ To generate a motion for arbitrary prompts, list the prompts in order after `--p
 `--seconds` (one value applies to all prompts):
 
 ```bash
-python generate.py --config configs/snapmogen.yaml --prompts "The person walks forward." "The person jumps." --seconds 3 --out demo_vis/sample.npz
+python generate.py --config configs/snapmogen.yaml \
+  --prompts "The person jumps." "The person walks forward." "The person sits down." "The person stands up." "The person kicks." \
+  --seconds 3 --out demo_vis/sample.npz
 ```
 
 The motion and its video are saved as `demo_vis/sample.npz` and `demo_vis/sample.mp4`.
