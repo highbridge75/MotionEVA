@@ -76,8 +76,8 @@ python demo/offline.py --num-samples 5 --out demo_vis
 
 The motions and videos are saved as `demo_vis/prompt<id>/sample_<k>.npz` and `demo_vis/prompt<id>/sample_<k>.mp4`.
 
-To generate a motion for arbitrary prompts, list the prompts in order after `--prompts` and their durations in seconds after
-`--seconds` (one value applies to all prompts):
+To generate motion from arbitrary prompts, list the prompts in order after `--prompts` and their durations in seconds after
+`--seconds`. If only one duration is given, it is applied to all prompts.
 
 ```bash
 python generate.py --config configs/snapmogen.yaml \
