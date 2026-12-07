@@ -78,7 +78,7 @@ The motions and videos are saved as `demo_vis/prompt<id>/sample_<k>.npz` and `de
 
 ## Acknowledgement
 
-The implementation of our transformer encoder and decoder is based on [MLD](https://github.com/ChenFengYe/motion-latent-diffusion),
+The implementation of the MotionEVA encoder and decoder is based on [MLD](https://github.com/ChenFengYe/motion-latent-diffusion),
 [CMDM](https://github.com/YU1ut/CMDM), and [EVA](https://github.com/mapooon/EVA).
 
 ## License
