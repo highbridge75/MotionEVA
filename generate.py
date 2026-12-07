@@ -1,5 +1,7 @@
 import argparse
 import os
+import subprocess
+import sys
 
 import numpy as np
 import torch
@@ -64,7 +66,8 @@ def main() -> None:
     d.add_argument('--seconds', type=float, nargs='+', help='seconds per prompt (one value: all prompts)')
     d.add_argument('--frames', type=int, nargs='+', help='frames per prompt (one value: all prompts)')
     p.add_argument('--seed', type=int, default=0)
-    p.add_argument('--out', required=True, help='output .npz')
+    p.add_argument('--out', required=True, help='output .npz (the video is saved next to it as .mp4)')
+    p.add_argument('--no-video', action='store_true', help='do not render the .mp4')
     p.add_argument('--device', default='cuda')
     p.add_argument('--target-guidance-scale', type=float, default=None,
                    help='default: generation.target_guidance_scale')
@@ -76,8 +79,12 @@ def main() -> None:
     for key, value in (('target_guidance_scale', a.target_guidance_scale), ('ramp_latents', a.ramp_latents)):
         if value is not None:
             gen[key] = value
-    if os.path.exists(a.out):
-        raise SystemExit(f'{a.out} exists; not overwriting it')
+    if not a.out.endswith('.npz'):
+        raise SystemExit('--out must end with .npz')
+    mp4 = None if a.no_video else a.out[:-4] + '.mp4'
+    for f in (a.out, mp4):
+        if f is not None and os.path.exists(f):
+            raise SystemExit(f'{f} exists; not overwriting it')
     device = torch.device(a.device)
 
     released(cfg, ('mean', 'std') if a.ckpt else ('checkpoint', 'mean', 'std'))
@@ -94,7 +101,10 @@ def main() -> None:
     feats = generate(model, text, a.prompts, lats, a.seed, gen, device)
     ends = save_motion(a.out, feats, a.prompts, lats, a.seed, model.time_ds, int(gen['fps']), mean, std, cfg['dataset'])
     T = int(ends[-1])
-    print(f'{a.out}: {T} frames ({T / gen["fps"]:.2f} s), {len(a.prompts)} prompts, segment ends {ends.tolist()}')
+    print(f'{a.out}: {T} frames ({T / gen["fps"]:.2f} s), {len(a.prompts)} prompts, segment ends {ends.tolist()}', flush=True)
+    if mp4 is not None:
+        visualize = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demo', 'visualize.py')
+        subprocess.run([sys.executable, visualize, a.out, mp4], check=True)
 
 
 if __name__ == '__main__':
